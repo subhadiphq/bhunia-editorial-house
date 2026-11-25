@@ -63,7 +63,7 @@ function BrandEntry() {
       <p className="eyebrow text-muted-foreground md:col-span-3">BHUNIA / Fashion House</p>
       <div className="md:col-span-7 md:col-start-5">
         <p className="display-md max-w-[22ch]">Garments built like rooms: measured, quiet, made to be lived in.</p>
-        <Link to="/$section" params={{ section: "the-house" }} className="eyebrow link-quiet mt-10 inline-flex min-h-11 items-center">Enter the house</Link>
+        <Link to="/the-house" className="eyebrow link-quiet mt-10 inline-flex min-h-11 items-center">Enter the house</Link>
       </div>
     </section>
   );

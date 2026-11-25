@@ -1,7 +1,7 @@
 # BHUNIA — Master Website Design & Development Blueprint
 
 **Project:** BHUNIA / FASHION HOUSE — design-source workspace
-**Status:** Living document. Stage 1 (design foundation + shell + homepage) completed as first pass; remaining page work pending.
+**Status:** Living document. Stage 1 (design foundation + shell + homepage) completed as first pass; The House portion of Stage 2 completed; Journal and remaining page work pending.
 **Last updated:** 2026-11-25
 
 ---
@@ -96,6 +96,8 @@ Design tokens and typography utilities live in `src/styles.css`; components use 
 - **No invented prices, dates, quantities, origin, suppliers, materials, production claims, or founding year.** Concept/draft content is always labelled as such.
 - The **family retail heritage of 25+ years must not be misrepresented as the age of BHUNIA Fashion House**.
 - **THE EVERYDAY FORM remains a concept preview** until the owner says otherwise.
+- The family clothing trade began in **1998**, spanning fabrics and ready-made garments. This is not BHUNIA's founding year, which remains unknown; no family-business location is asserted.
+- BHUNIA is an independent Indian fashion house emerging from family retail experience, not the old shop renamed. Its international outlook is aspirational, not a claim of current international operations.
 
 ---
 
@@ -104,7 +106,7 @@ Design tokens and typography utilities live in `src/styles.css`; components use 
 | Stage | Scope | Status |
 |---|---|---|
 | 1 | Design foundation (tokens, typography), site shell (header, footer, mobile menu), homepage | **Completed — first pass** |
-| 2 | Editorial pages: The House, Journal index/article | Pending |
+| 2 | Editorial pages: The House, Journal index/article | **The House completed; Journal index/article pending** |
 | 3 | Collections index/detail and departments: Men, Women, Bags, Accessories, Footwear | Pending |
 | 4 | Product Details page | Pending |
 | 5 | Application Access and private Invitation states | Pending |

@@ -25,7 +25,11 @@ export function SiteFooter() {
                 <ul className="mt-5 space-y-1">
                   {c.links.map(([slug, label]) => (
                     <li key={slug}>
-                      <Link to="/$section" params={{ section: slug }} className="link-quiet inline-flex min-h-10 items-center text-sm">{label}</Link>
+                      {slug === "the-house" ? (
+                        <Link to="/the-house" className="link-quiet inline-flex min-h-10 items-center text-sm">{label}</Link>
+                      ) : (
+                        <Link to="/$section" params={{ section: slug }} className="link-quiet inline-flex min-h-10 items-center text-sm">{label}</Link>
+                      )}
                     </li>
                   ))}
                 </ul>

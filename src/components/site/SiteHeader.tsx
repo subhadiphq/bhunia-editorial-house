@@ -28,9 +28,11 @@ export function SiteHeader() {
           <ul className="flex items-center gap-7">
             {primaryNav.map((item) => (
               <li key={item.slug} className="group relative">
-                <Link to="/$section" params={{ section: item.slug }} className="eyebrow link-quiet py-2" activeProps={{ "aria-current": "page" }}>
-                  {item.label}
-                </Link>
+                {item.slug === "the-house" ? (
+                  <Link to="/the-house" className="eyebrow link-quiet py-2" activeProps={{ "aria-current": "page" }}>{item.label}</Link>
+                ) : (
+                  <Link to="/$section" params={{ section: item.slug }} className="eyebrow link-quiet py-2" activeProps={{ "aria-current": "page" }}>{item.label}</Link>
+                )}
                 {item.children && (
                   <div className="invisible absolute left-0 top-full pt-4 opacity-0 transition-opacity duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                     <ul className="min-w-44 border bg-background p-4">
@@ -76,10 +78,15 @@ export function SiteHeader() {
             <ol>
               {primaryNav.map((item, i) => (
                 <li key={item.slug} className="animate-rise border-b" style={{ animationDelay: `${i * 50}ms` }}>
-                  <Link to="/$section" params={{ section: item.slug }} onClick={close} className="flex min-h-16 items-baseline justify-between py-4">
-                    <span className="display-md">{item.label}</span>
-                    <span className="caption text-muted-foreground">0{i + 1}</span>
-                  </Link>
+                  {item.slug === "the-house" ? (
+                    <Link to="/the-house" onClick={close} className="flex min-h-16 items-baseline justify-between py-4">
+                      <span className="display-md">{item.label}</span><span className="caption text-muted-foreground">0{i + 1}</span>
+                    </Link>
+                  ) : (
+                    <Link to="/$section" params={{ section: item.slug }} onClick={close} className="flex min-h-16 items-baseline justify-between py-4">
+                      <span className="display-md">{item.label}</span><span className="caption text-muted-foreground">0{i + 1}</span>
+                    </Link>
+                  )}
                   {item.children && (
                     <p className="caption -mt-2 pb-4 text-muted-foreground">{item.children.join(" · ")} — forthcoming</p>
                   )}

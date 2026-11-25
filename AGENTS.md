@@ -33,4 +33,6 @@ use the editor.
 - Design source only: no backend, auth, payments, analytics, or persistence — milestone scope is visual/UX.
 - Design tokens and typography utilities live in src/styles.css; components use semantic tokens and `tone-*` utilities, never raw colours.
 - Navigation and holding-page copy live in src/lib/site.ts; unbuilt sections render via src/routes/$section.tsx until each gets its own route file.
+- Completed editorial pages use dedicated static routes and explicit shared-shell links; this lets the remaining holding pages stay intact.
+- Verified House heritage facts live in src/lib/house.ts with focused tests, keeping the family trade date separate from the unknown house founding year.
 - Never add public purchase controls (cart, add to cart, buy now, checkout); src/test/no-commerce.test.ts guards this.

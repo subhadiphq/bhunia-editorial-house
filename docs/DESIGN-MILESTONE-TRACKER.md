@@ -8,7 +8,8 @@ Tracks progress against the staged roadmap in [BHUNIA-MASTER-BLUEPRINT.md](./BHU
 ## Current status at a glance
 
 - **Stage 1 — Design foundation + shell + homepage: COMPLETED (first pass).**
-- **All remaining page work: PENDING.**
+- **Stage 2 — The House: COMPLETED. Journal index/article: PENDING.**
+- **All other remaining page work: PENDING.**
 - Workspace remains design source only: no backend, auth, payments, email, analytics, or persistence. GitHub intentionally not connected. Nothing published or deployed.
 
 ---
@@ -34,7 +35,20 @@ Known limitations:
 - No keyboard-only walkthrough or screen-reader test performed yet.
 - Hero headline sizing and mobile "Illustrative" label placement were adjusted after visual checks but not re-verified visually.
 
-### Stage 2 — Editorial pages (The House, Journal) ⬜ Pending
+### Stage 2 — Editorial pages — The House completed; Journal pending
+
+The House delivered (2026-11-25):
+
+- Dedicated `/the-house` editorial page with eight chapters: Identity, Philosophy, Heritage, Creative Approach, Collections, Edition & Ownership, Future Direction, Closing / Explore.
+- Distinct type-led, image-led and asymmetric compositions using existing illustrative assets only; no new imagery or packages.
+- Family clothing-trade year 1998 explicitly separated from BHUNIA's unknown founding year; fabrics and ready-made garments identified without location or historical-image claims.
+- Aspirational international outlook and edition policy, without availability, quantities, owner data or invented achievements.
+- Minimal The House destination updates in the existing header (desktop/mobile), footer and homepage entry; other holding pages retained.
+- Existing tokens and site shell unchanged; no backend, application-flow changes, publication or deployment.
+
+Limitations: all imagery remains AI-generated and illustrative; no real family/shop archive photographs or actual BHUNIA product imagery. Journal index and article remain pending.
+
+Verified: automatic build OK; all five tests across three files pass (including no-commerce and heritage facts); new page/fact/test files pass lint. Desktop 1536px and mobile 390px/320px checks show no horizontal overflow, all images loaded and no browser errors. Header, footer, homepage entry and closing links were exercised; Collections and Journal still reach holding pages. Full-project lint remains unsuccessful with 88 formatting errors and six warnings in existing files; unrelated files were not reformatted. No screen-reader audit performed.
 
 ### Stage 3 — Collections & departments (Men, Women, Bags, Accessories, Footwear) ⬜ Pending
 
@@ -64,4 +78,4 @@ Separate GitHub branch/PR with tests into the canonical project; no merge/publis
 
 ## Recommended next milestone
 
-**Stage 5 — Application Access page** (pulled forward ahead of Stages 2–4 if desired): it carries the most sensitive rules (selection disclaimer, fee placeholders, refund wording) and shapes how collection and product pages lead to it. Otherwise proceed in roadmap order with **Stage 2 — The House + Journal**.
+**Stage 2 — Journal index + article** to complete the editorial milestone. Stage 5 — Application Access remains an optional earlier priority if requested, due to its sensitive selection, fee and refund rules.
