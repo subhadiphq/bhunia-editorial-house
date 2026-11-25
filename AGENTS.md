@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Design source only: no backend, auth, payments, analytics, or persistence — milestone scope is visual/UX.
+- Design tokens and typography utilities live in src/styles.css; components use semantic tokens and `tone-*` utilities, never raw colours.
+- Navigation and holding-page copy live in src/lib/site.ts; unbuilt sections render via src/routes/$section.tsx until each gets its own route file.
+- Never add public purchase controls (cart, add to cart, buy now, checkout); src/test/no-commerce.test.ts guards this.
