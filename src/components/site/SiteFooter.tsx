@@ -14,8 +14,8 @@ export function SiteFooter() {
       <div className="shell pt-20 pb-10 md:pt-28">
         <p className="eyebrow text-muted-foreground">Rooted in the earth. Crafted in silence.</p>
         <div className="mt-16 grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <p className="font-serif text-[clamp(4rem,12vw,9rem)] font-light leading-[0.8] tracking-[0.06em]">BHUNIA</p>
+          <div className="min-w-0 overflow-hidden md:col-span-5">
+            <p className="font-serif text-[clamp(3.5rem,8vw,6.5rem)] font-light leading-[0.85] tracking-[0.04em] whitespace-nowrap">BHUNIA</p>
             <p className="eyebrow mt-4">Fashion House</p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 md:col-span-7">
