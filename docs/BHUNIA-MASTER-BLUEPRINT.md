@@ -1,0 +1,126 @@
+# BHUNIA — Master Website Design & Development Blueprint
+
+**Project:** BHUNIA / FASHION HOUSE — design-source workspace
+**Status:** Living document. Stage 1 (design foundation + shell + homepage) completed as first pass; remaining page work pending.
+**Last updated:** 2026-11-25
+
+---
+
+## 1. Purpose of this workspace
+
+This project is the **visual / UI-UX design source** for BHUNIA FASHION HOUSE. It is a **new, separate project** and must never replace, remix, edit, or connect to the existing canonical project. The original Lovable project and its GitHub repository remain **canonical and untouched**.
+
+- This workspace is **design source only**: no production backend, authentication, payments, email, analytics, or persistence.
+- **GitHub is intentionally deferred** — do not connect a repository until the owner asks.
+- New source will be integrated into the original project later via a **separate GitHub branch / pull request with tests**. No merge, publish, or deploy without the owner's explicit permission.
+
+---
+
+## 2. Brand identity
+
+| Element | Decision |
+|---|---|
+| Name | **BHUNIA / FASHION HOUSE** |
+| Tagline | **ROOTED IN THE EARTH. CRAFTED IN SILENCE.** |
+| Creative direction | Architectural Minimalism × Quiet Luxury × restrained Avant-Garde |
+| Positioning | Architectural Practical Luxury — a high-end **editorial digital fashion house**, not a conventional ecommerce shop |
+| Charcoal | `#171717` |
+| Warm ivory | `#F3F0E8` |
+| Muted stone | `#A69F91` |
+
+Design tokens and typography utilities live in `src/styles.css`; components use semantic tokens and `tone-*` utilities, never raw colour values.
+
+---
+
+## 3. Editorial-first design principles
+
+- The **entire website is editorial-first**, with **page-specific visual identities**: each page has its own layout logic, scale, and tone.
+- **No generic ecommerce templates**, no repeated two-column/grid layouts across pages, no excessive explanatory copy.
+- Sharp corners, thin dividing lines, no gradients, no decorative shadows.
+- Light editorial serif (Cormorant Garamond) for headlines; precise sans-serif (Geist) for body text.
+- Animation respects `prefers-reduced-motion`.
+- Accessibility is a standing requirement: keyboard focus, semantic structure, image alt text, adequate touch targets, and no horizontal overflow at mobile widths.
+
+---
+
+## 4. Planned public pages
+
+- Home
+- The House
+- Journal — index and article
+- Collections — index and detail
+- Men
+- Women
+- Bags
+- Accessories
+- Footwear
+- Product Details
+- Application Access
+- Invitation states (private)
+- Archive
+- Owner Registry
+- Contact
+- FAQ
+- Privacy
+- Terms
+- Shipping & Returns
+
+**Compatibility note:** keep the old `/objects` route working when it is later replaced by the separate object categories (Bags, Accessories, Footwear).
+
+---
+
+## 5. Commerce boundaries (hard rules)
+
+- **No public cart/basket, Add to Cart, Buy Now, direct order placement, public product checkout, or card-entry form** — anywhere, ever, in this design source.
+- The **Application Fee is a separate future provider-hosted transaction**, not a product checkout. It is out of scope for this workspace.
+- `src/test/no-commerce.test.ts` guards these rules and must keep passing.
+
+---
+
+## 6. Application Access rules
+
+- The application form remains **non-persistent in design source**: no real applicant data, no real Application ID, no real success state, email, payment, refund, or registry. Any such element shown is a clearly labelled mock.
+- **Before applying**, the page must disclose that **selection is not guaranteed and rejection is possible**.
+- The **Application Fee does not buy priority**, and **paying more cannot improve selection**.
+- **Non-selected applicants are due a full fee refund.**
+- Undecided placeholders (do not invent values): fee amount, currency, exact charging terms, refund period, payment provider, and invitation expiry.
+- The **selected-but-no-purchase forfeiture / permanent-ineligibility rule must not be activated or presented as binding** until legal counsel approves it and fair exception/appeal handling is defined.
+
+---
+
+## 7. Product, quota, and registry rules
+
+- A **sold-out exact design is never reproduced**.
+- **Country quotas** are researched and frozen before each application window. No invented percentages and no automatic transfer of unused quota.
+- The **Owner Registry is anonymous by default** — never show buyer identity.
+- **No invented prices, dates, quantities, origin, suppliers, materials, production claims, or founding year.** Concept/draft content is always labelled as such.
+- The **family retail heritage of 25+ years must not be misrepresented as the age of BHUNIA Fashion House**.
+- **THE EVERYDAY FORM remains a concept preview** until the owner says otherwise.
+
+---
+
+## 8. Staged roadmap
+
+| Stage | Scope | Status |
+|---|---|---|
+| 1 | Design foundation (tokens, typography), site shell (header, footer, mobile menu), homepage | **Completed — first pass** |
+| 2 | Editorial pages: The House, Journal index/article | Pending |
+| 3 | Collections index/detail and departments: Men, Women, Bags, Accessories, Footwear | Pending |
+| 4 | Product Details page | Pending |
+| 5 | Application Access and private Invitation states | Pending |
+| 6 | Archive and Owner Registry | Pending |
+| 7 | Support and policies: Contact, FAQ, Privacy, Terms, Shipping & Returns | Pending |
+| 8 | Responsive QA and accessibility pass | Pending |
+| 9 | Documentation handoff | Pending |
+| 10 | Original-project integration workflow: separate GitHub branch/PR with tests, owner approval before any merge/publish/deploy | Pending |
+
+---
+
+## 9. Definition of done (per milestone)
+
+1. Distinctive, editorial, visually polished, not template-like.
+2. No public ecommerce purchase controls.
+3. Concept/draft content clearly labelled.
+4. Keyboard focus, semantic structure, reduced motion, image alt text, and touch targets considered.
+5. No horizontal overflow at mobile widths.
+6. No publish or deploy.
