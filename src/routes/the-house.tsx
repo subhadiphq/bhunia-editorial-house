@@ -449,8 +449,7 @@ function Closing() {
               <ArrowUpRight size={18} aria-hidden className="shrink-0" />
             </Link>
             <Link
-              to="/$section"
-              params={{ section: "journal" }}
+              to="/journal"
               className="eyebrow link-quiet inline-flex min-h-12 items-center gap-4 border-b border-current"
             >
               Enter the Journal

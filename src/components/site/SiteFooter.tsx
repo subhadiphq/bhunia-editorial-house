@@ -27,6 +27,8 @@ export function SiteFooter() {
                     <li key={slug}>
                       {slug === "the-house" ? (
                         <Link to="/the-house" className="link-quiet inline-flex min-h-10 items-center text-sm">{label}</Link>
+                      ) : slug === "journal" ? (
+                        <Link to="/journal" className="link-quiet inline-flex min-h-10 items-center text-sm">{label}</Link>
                       ) : (
                         <Link to="/$section" params={{ section: slug }} className="link-quiet inline-flex min-h-10 items-center text-sm">{label}</Link>
                       )}

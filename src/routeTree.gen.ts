@@ -11,7 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SectionRouteImport } from './routes/$section'
+import { Route as JournalRouteImport } from './routes/journal'
 import { Route as TheHouseRouteImport } from './routes/the-house'
+import { Route as JournalIndexRouteImport } from './routes/journal.index'
+import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
+import { Route as JournalArchiveRouteImport } from './routes/journal.archive'
+import { Route as JournalIssue01RouteImport } from './routes/journal.issue-01'
+import { Route as JournalVisualNotesRouteImport } from './routes/journal.visual-notes'
+import { Route as JournalCategoryCategoryRouteImport } from './routes/journal.category.$category'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,39 +30,125 @@ const SectionRoute = SectionRouteImport.update({
   path: '/$section',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TheHouseRoute = TheHouseRouteImport.update({
   id: '/the-house',
   path: '/the-house',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JournalIndexRoute = JournalIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => JournalRoute,
+} as any)
+const JournalSlugRoute = JournalSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => JournalRoute,
+} as any)
+const JournalArchiveRoute = JournalArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => JournalRoute,
+} as any)
+const JournalIssue01Route = JournalIssue01RouteImport.update({
+  id: '/issue-01',
+  path: '/issue-01',
+  getParentRoute: () => JournalRoute,
+} as any)
+const JournalVisualNotesRoute = JournalVisualNotesRouteImport.update({
+  id: '/visual-notes',
+  path: '/visual-notes',
+  getParentRoute: () => JournalRoute,
+} as any)
+const JournalCategoryCategoryRoute = JournalCategoryCategoryRouteImport.update({
+  id: '/category/$category',
+  path: '/category/$category',
+  getParentRoute: () => JournalRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$section': typeof SectionRoute
+  '/journal': typeof JournalRouteWithChildren
   '/the-house': typeof TheHouseRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/journal/archive': typeof JournalArchiveRoute
+  '/journal/issue-01': typeof JournalIssue01Route
+  '/journal/visual-notes': typeof JournalVisualNotesRoute
+  '/journal/': typeof JournalIndexRoute
+  '/journal/category/$category': typeof JournalCategoryCategoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$section': typeof SectionRoute
   '/the-house': typeof TheHouseRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/journal/archive': typeof JournalArchiveRoute
+  '/journal/issue-01': typeof JournalIssue01Route
+  '/journal/visual-notes': typeof JournalVisualNotesRoute
+  '/journal': typeof JournalIndexRoute
+  '/journal/category/$category': typeof JournalCategoryCategoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$section': typeof SectionRoute
+  '/journal': typeof JournalRouteWithChildren
   '/the-house': typeof TheHouseRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/journal/archive': typeof JournalArchiveRoute
+  '/journal/issue-01': typeof JournalIssue01Route
+  '/journal/visual-notes': typeof JournalVisualNotesRoute
+  '/journal/': typeof JournalIndexRoute
+  '/journal/category/$category': typeof JournalCategoryCategoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$section' | '/the-house'
+  fullPaths:
+    | '/'
+    | '/$section'
+    | '/journal'
+    | '/the-house'
+    | '/journal/$slug'
+    | '/journal/archive'
+    | '/journal/issue-01'
+    | '/journal/visual-notes'
+    | '/journal/'
+    | '/journal/category/$category'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$section' | '/the-house'
-  id: '__root__' | '/' | '/$section' | '/the-house'
+  to:
+    | '/'
+    | '/$section'
+    | '/the-house'
+    | '/journal/$slug'
+    | '/journal/archive'
+    | '/journal/issue-01'
+    | '/journal/visual-notes'
+    | '/journal'
+    | '/journal/category/$category'
+  id:
+    | '__root__'
+    | '/'
+    | '/$section'
+    | '/journal'
+    | '/the-house'
+    | '/journal/$slug'
+    | '/journal/archive'
+    | '/journal/issue-01'
+    | '/journal/visual-notes'
+    | '/journal/'
+    | '/journal/category/$category'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SectionRoute: typeof SectionRoute
+  JournalRoute: typeof JournalRouteWithChildren
   TheHouseRoute: typeof TheHouseRoute
 }
 
@@ -75,6 +168,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/the-house': {
       id: '/the-house'
       path: '/the-house'
@@ -82,12 +182,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TheHouseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journal/': {
+      id: '/journal/'
+      path: '/'
+      fullPath: '/journal/'
+      preLoaderRoute: typeof JournalIndexRouteImport
+      parentRoute: typeof JournalRoute
+    }
+    '/journal/$slug': {
+      id: '/journal/$slug'
+      path: '/$slug'
+      fullPath: '/journal/$slug'
+      preLoaderRoute: typeof JournalSlugRouteImport
+      parentRoute: typeof JournalRoute
+    }
+    '/journal/archive': {
+      id: '/journal/archive'
+      path: '/archive'
+      fullPath: '/journal/archive'
+      preLoaderRoute: typeof JournalArchiveRouteImport
+      parentRoute: typeof JournalRoute
+    }
+    '/journal/issue-01': {
+      id: '/journal/issue-01'
+      path: '/issue-01'
+      fullPath: '/journal/issue-01'
+      preLoaderRoute: typeof JournalIssue01RouteImport
+      parentRoute: typeof JournalRoute
+    }
+    '/journal/visual-notes': {
+      id: '/journal/visual-notes'
+      path: '/visual-notes'
+      fullPath: '/journal/visual-notes'
+      preLoaderRoute: typeof JournalVisualNotesRouteImport
+      parentRoute: typeof JournalRoute
+    }
+    '/journal/category/$category': {
+      id: '/journal/category/$category'
+      path: '/category/$category'
+      fullPath: '/journal/category/$category'
+      preLoaderRoute: typeof JournalCategoryCategoryRouteImport
+      parentRoute: typeof JournalRoute
+    }
   }
 }
+
+interface JournalRouteChildren {
+  JournalSlugRoute: typeof JournalSlugRoute
+  JournalArchiveRoute: typeof JournalArchiveRoute
+  JournalIssue01Route: typeof JournalIssue01Route
+  JournalVisualNotesRoute: typeof JournalVisualNotesRoute
+  JournalIndexRoute: typeof JournalIndexRoute
+  JournalCategoryCategoryRoute: typeof JournalCategoryCategoryRoute
+}
+
+const JournalRouteChildren: JournalRouteChildren = {
+  JournalSlugRoute: JournalSlugRoute,
+  JournalArchiveRoute: JournalArchiveRoute,
+  JournalIssue01Route: JournalIssue01Route,
+  JournalVisualNotesRoute: JournalVisualNotesRoute,
+  JournalIndexRoute: JournalIndexRoute,
+  JournalCategoryCategoryRoute: JournalCategoryCategoryRoute,
+}
+
+const JournalRouteWithChildren =
+  JournalRoute._addFileChildren(JournalRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SectionRoute: SectionRoute,
+  JournalRoute: JournalRouteWithChildren,
   TheHouseRoute: TheHouseRoute,
 }
 export const routeTree = rootRouteImport

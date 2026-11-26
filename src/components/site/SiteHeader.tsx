@@ -30,6 +30,8 @@ export function SiteHeader() {
               <li key={item.slug} className="group relative">
                 {item.slug === "the-house" ? (
                   <Link to="/the-house" className="eyebrow link-quiet py-2" activeProps={{ "aria-current": "page" }}>{item.label}</Link>
+                ) : item.slug === "journal" ? (
+                  <Link to="/journal" className="eyebrow link-quiet py-2" activeProps={{ "aria-current": "page" }}>{item.label}</Link>
                 ) : (
                   <Link to="/$section" params={{ section: item.slug }} className="eyebrow link-quiet py-2" activeProps={{ "aria-current": "page" }}>{item.label}</Link>
                 )}
@@ -80,6 +82,10 @@ export function SiteHeader() {
                 <li key={item.slug} className="animate-rise border-b" style={{ animationDelay: `${i * 50}ms` }}>
                   {item.slug === "the-house" ? (
                     <Link to="/the-house" onClick={close} className="flex min-h-16 items-baseline justify-between py-4">
+                      <span className="display-md">{item.label}</span><span className="caption text-muted-foreground">0{i + 1}</span>
+                    </Link>
+                  ) : item.slug === "journal" ? (
+                    <Link to="/journal" onClick={close} className="flex min-h-16 items-baseline justify-between py-4">
                       <span className="display-md">{item.label}</span><span className="caption text-muted-foreground">0{i + 1}</span>
                     </Link>
                   ) : (

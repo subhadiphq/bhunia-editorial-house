@@ -168,10 +168,10 @@ function JournalArchive() {
     <section aria-label="Journal and archive" className="shell grid gap-16 py-24 md:grid-cols-12 md:py-36">
       <article className="md:col-span-8">
         <p className="eyebrow text-muted-foreground">Journal</p>
-        <Link to="/$section" params={{ section: "journal" }} className="group mt-6 block">
+        <Link to="/journal" className="group mt-6 block">
           <div className="overflow-hidden"><img src={journal} width={1408} height={1024} loading="lazy" alt="Hands holding folded dark cloth in a dim workshop." className="img-reveal aspect-[16/10] w-full object-cover" /></div>
-          <h2 className="display-md mt-6 max-w-[20ch]">On working slowly, and what it leaves behind.</h2>
-          <p className="caption mt-3 text-muted-foreground">Draft entry · Placeholder</p>
+          <h2 className="display-md mt-6 max-w-[20ch]">Beyond the Silhouette</h2>
+          <p className="caption mt-3 text-muted-foreground">BHUNIA JOURNAL · Issue 01 · Conceptual image</p>
         </Link>
       </article>
       <aside className="flex flex-col justify-end border-t pt-8 md:col-span-3 md:col-start-10 md:border-l md:border-t-0 md:pl-8 md:pt-0">
