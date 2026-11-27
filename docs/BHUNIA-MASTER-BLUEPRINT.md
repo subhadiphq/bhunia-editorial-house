@@ -1,8 +1,8 @@
 # BHUNIA — Master Website Design & Development Blueprint
 
 **Project:** BHUNIA / FASHION HOUSE — design-source workspace
-**Status:** Living document. Stage 1 (design foundation + shell + homepage) completed as first pass; The House portion of Stage 2 completed; Journal and remaining page work pending.
-**Last updated:** 2026-11-25
+**Status:** Living document. Stage 1 (design foundation + shell + homepage) completed as first pass; Stage 2 (The House and BHUNIA JOURNAL) completed; remaining page work pending.
+**Last updated:** 2026-11-27
 
 ---
 
@@ -106,7 +106,7 @@ Design tokens and typography utilities live in `src/styles.css`; components use 
 | Stage | Scope | Status |
 |---|---|---|
 | 1 | Design foundation (tokens, typography), site shell (header, footer, mobile menu), homepage | **Completed — first pass** |
-| 2 | Editorial pages: The House, Journal index/article | **The House completed; Journal index/article pending** |
+| 2 | Editorial pages: The House; Journal index, Issue 01, six articles, categories, archive and visual notes | **Completed** |
 | 3 | Collections index/detail and departments: Men, Women, Bags, Accessories, Footwear | Pending |
 | 4 | Product Details page | Pending |
 | 5 | Application Access and private Invitation states | Pending |

@@ -9,4 +9,14 @@ import men from "@/assets/entry-men.jpg";
 import overshirt from "@/assets/story-overshirt.jpg";
 import footwear from "@/assets/story-footwear.jpg";
 
-export const journalImages: Record<ImageKey, string> = { women, hero, weave, hands, study, objects, men, overshirt, footwear };
+export const journalImages: Record<ImageKey, string> = {
+  women,
+  hero,
+  weave,
+  hands,
+  study,
+  objects,
+  men,
+  overshirt,
+  footwear,
+};

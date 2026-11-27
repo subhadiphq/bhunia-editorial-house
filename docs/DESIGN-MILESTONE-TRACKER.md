@@ -1,14 +1,14 @@
 # BHUNIA — Design Milestone Tracker
 
 Tracks progress against the staged roadmap in [BHUNIA-MASTER-BLUEPRINT.md](./BHUNIA-MASTER-BLUEPRINT.md).
-**Last updated:** 2026-11-25
+**Last updated:** 2026-11-27
 
 ---
 
 ## Current status at a glance
 
 - **Stage 1 — Design foundation + shell + homepage: COMPLETED (first pass).**
-- **Stage 2 — The House: COMPLETED. Journal index/article: PENDING.**
+- **Stage 2 — The House and BHUNIA JOURNAL: COMPLETED.**
 - **All other remaining page work: PENDING.**
 - Workspace remains design source only: no backend, auth, payments, email, analytics, or persistence. GitHub intentionally not connected. Nothing published or deployed.
 
@@ -35,7 +35,7 @@ Known limitations:
 - No keyboard-only walkthrough or screen-reader test performed yet.
 - Hero headline sizing and mobile "Illustrative" label placement were adjusted after visual checks but not re-verified visually.
 
-### Stage 2 — Editorial pages — The House completed; Journal pending
+### Stage 2 — Editorial pages — The House and Journal completed
 
 The House delivered (2026-11-25):
 
@@ -46,9 +46,19 @@ The House delivered (2026-11-25):
 - Minimal The House destination updates in the existing header (desktop/mobile), footer and homepage entry; other holding pages retained.
 - Existing tokens and site shell unchanged; no backend, application-flow changes, publication or deployment.
 
-Limitations: all imagery remains AI-generated and illustrative; no real family/shop archive photographs or actual BHUNIA product imagery. Journal index and article remain pending.
+BHUNIA JOURNAL delivered (2026-11-27):
 
-Verified: automatic build OK; all five tests across three files pass (including no-commerce and heritage facts); new page/fact/test files pass lint. Desktop 1536px and mobile 390px/320px checks show no horizontal overflow, all images loaded and no browser errors. Header, footer, homepage entry and closing links were exercised; Collections and Journal still reach holding pages. Full-project lint remains unsuccessful with 88 formatting errors and six warnings in existing files; unrelated files were not reformatted. No screen-reader audit performed.
+- `/journal` and `/journal/` resolve to the same editorial cover, with featured story, five latest editorials, category index, visual sequence and closing links.
+- `/journal/issue-01`, `/journal/archive` and `/journal/visual-notes` provide contents, the Issue 01-only archive and an image-led conceptual sequence.
+- All six approved article slugs and all six category routes resolve. Article pages use four hero compositions, semantic breadcrumbs, complete standfirsts, visual breaks, pull quotes, supplied references, computed approximate reading times, previous/next and two related stories.
+- Every approved introduction and all 36 section bodies were compared programmatically with the original full manuscripts; all match. Exact titles, subtitles, categories and section order are retained, along with all 16 supplied reference links.
+- Article 06 retains the 1998 family clothing-trade fact, including fabrics and ready-made garments, and explicitly says this is not BHUNIA's founding year. International outlook, application-led access and ownership records remain intentions, not current operations.
+- Conceptual-image captions explicitly exclude BHUNIA products, archives and documentary records. No authors, publication dates, schedules, applications, payments, persistence or commerce controls were added.
+- The House page and unrelated homepage/site-shell compositions were not redesigned. Existing Journal navigation links were retained.
+
+Verified: 11 tests across four files pass, including exact manuscript structure, all route variants, supplied references, heritage facts, app routing and no-commerce guards. Targeted Journal lint passes. Automatic build reports OK. Playwright checked 51 route/viewport combinations at 1440px, 390px and 320px: no horizontal overflow, missing alt text, non-conceptual captions, broken visible images, incomplete metadata or browser errors. Previous/next and category breadcrumb navigation were exercised, and representative desktop/mobile screenshots were visually inspected.
+
+Limitations: all imagery remains AI-generated, conceptual and illustrative; no real family/shop archive photographs or actual BHUNIA product imagery. Reference links are the owner-supplied sources, not a new independent research audit. No full screen-reader audit or complete keyboard-only walkthrough was performed. Collections and other unbuilt sections remain holding pages.
 
 ### Stage 3 — Collections & departments (Men, Women, Bags, Accessories, Footwear) ⬜ Pending
 
@@ -78,4 +88,4 @@ Separate GitHub branch/PR with tests into the canonical project; no merge/publis
 
 ## Recommended next milestone
 
-**Stage 2 — Journal index + article** to complete the editorial milestone. Stage 5 — Application Access remains an optional earlier priority if requested, due to its sensitive selection, fee and refund rules.
+**Stage 3 — Collections & departments** is the next planned milestone. Stage 5 — Application Access remains an optional earlier priority if requested, due to its sensitive selection, fee and refund rules.

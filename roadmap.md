@@ -1,8 +1,10 @@
-# The House milestone
+# BHUNIA JOURNAL completion
 
-- [x] Build the dedicated eight-chapter editorial page using existing assets.
-- [x] Update only The House links in the header, footer and homepage.
-- [x] Mark The House completed and Journal pending in both milestone documents.
-- [x] Verify checks, desktop/mobile rendering and navigation; save without publishing.
+- [x] Restore all six complete approved manuscripts and supplied references.
+- [x] Audit and refine Journal routes, navigation, metadata and conceptual-image labels.
+- [x] Expand content, route, heritage and no-commerce tests.
+- [x] Run tests, automatic build and targeted lint; inspect desktop, 390px and 320px previews.
+- [x] Update both milestone documents with verified results and remaining limitations.
+- [x] Commit the completed Journal work without publishing or deploying.
 
-Verification: automatic build OK; five tests pass; new files lint clean. Full-project lint has existing formatting errors and warnings, retained to avoid unrelated edits. Desktop 1536px and mobile 390px/320px verified with working links, loaded images, no overflow or browser errors.
+Verification: 11 tests pass across four files; targeted Journal lint passes; automatic build OK; 51 browser route checks pass at 1440px, 390px and 320px with no horizontal overflow or browser errors. Manuscript comparison confirms every introduction and all 36 section bodies match the approved source. No full screen-reader audit has been performed; imagery remains conceptual and illustrative.
