@@ -11,13 +11,26 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SectionRouteImport } from './routes/$section'
+import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as JournalRouteImport } from './routes/journal'
+import { Route as MenRouteImport } from './routes/men'
+import { Route as ObjectsRouteImport } from './routes/objects'
 import { Route as TheHouseRouteImport } from './routes/the-house'
+import { Route as WomenRouteImport } from './routes/women'
+import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
+import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
+import { Route as CollectionsAccessoriesRouteImport } from './routes/collections.accessories'
+import { Route as CollectionsArchiveRouteImport } from './routes/collections.archive'
+import { Route as CollectionsBagsRouteImport } from './routes/collections.bags'
+import { Route as CollectionsFootwearRouteImport } from './routes/collections.footwear'
+import { Route as CollectionsMenRouteImport } from './routes/collections.men'
+import { Route as CollectionsWomenRouteImport } from './routes/collections.women'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as JournalArchiveRouteImport } from './routes/journal.archive'
 import { Route as JournalIssue01RouteImport } from './routes/journal.issue-01'
 import { Route as JournalVisualNotesRouteImport } from './routes/journal.visual-notes'
+import { Route as PiecesSlugRouteImport } from './routes/pieces.$slug'
 import { Route as JournalCategoryCategoryRouteImport } from './routes/journal.category.$category'
 
 const IndexRoute = IndexRouteImport.update({
@@ -30,15 +43,75 @@ const SectionRoute = SectionRouteImport.update({
   path: '/$section',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollectionsRoute = CollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JournalRoute = JournalRouteImport.update({
   id: '/journal',
   path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenRoute = MenRouteImport.update({
+  id: '/men',
+  path: '/men',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObjectsRoute = ObjectsRouteImport.update({
+  id: '/objects',
+  path: '/objects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TheHouseRoute = TheHouseRouteImport.update({
   id: '/the-house',
   path: '/the-house',
   getParentRoute: () => rootRouteImport,
+} as any)
+const WomenRoute = WomenRouteImport.update({
+  id: '/women',
+  path: '/women',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsIndexRoute = CollectionsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CollectionsRoute,
+} as any)
+const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => CollectionsRoute,
+} as any)
+const CollectionsAccessoriesRoute = CollectionsAccessoriesRouteImport.update({
+  id: '/accessories',
+  path: '/accessories',
+  getParentRoute: () => CollectionsRoute,
+} as any)
+const CollectionsArchiveRoute = CollectionsArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => CollectionsRoute,
+} as any)
+const CollectionsBagsRoute = CollectionsBagsRouteImport.update({
+  id: '/bags',
+  path: '/bags',
+  getParentRoute: () => CollectionsRoute,
+} as any)
+const CollectionsFootwearRoute = CollectionsFootwearRouteImport.update({
+  id: '/footwear',
+  path: '/footwear',
+  getParentRoute: () => CollectionsRoute,
+} as any)
+const CollectionsMenRoute = CollectionsMenRouteImport.update({
+  id: '/men',
+  path: '/men',
+  getParentRoute: () => CollectionsRoute,
+} as any)
+const CollectionsWomenRoute = CollectionsWomenRouteImport.update({
+  id: '/women',
+  path: '/women',
+  getParentRoute: () => CollectionsRoute,
 } as any)
 const JournalIndexRoute = JournalIndexRouteImport.update({
   id: '/',
@@ -65,6 +138,11 @@ const JournalVisualNotesRoute = JournalVisualNotesRouteImport.update({
   path: '/visual-notes',
   getParentRoute: () => JournalRoute,
 } as any)
+const PiecesSlugRoute = PiecesSlugRouteImport.update({
+  id: '/pieces/$slug',
+  path: '/pieces/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JournalCategoryCategoryRoute = JournalCategoryCategoryRouteImport.update({
   id: '/category/$category',
   path: '/category/$category',
@@ -74,23 +152,48 @@ const JournalCategoryCategoryRoute = JournalCategoryCategoryRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$section': typeof SectionRoute
+  '/collections': typeof CollectionsRouteWithChildren
   '/journal': typeof JournalRouteWithChildren
+  '/men': typeof MenRoute
+  '/objects': typeof ObjectsRoute
   '/the-house': typeof TheHouseRoute
+  '/women': typeof WomenRoute
+  '/collections/$slug': typeof CollectionsSlugRoute
+  '/collections/accessories': typeof CollectionsAccessoriesRoute
+  '/collections/archive': typeof CollectionsArchiveRoute
+  '/collections/bags': typeof CollectionsBagsRoute
+  '/collections/footwear': typeof CollectionsFootwearRoute
+  '/collections/men': typeof CollectionsMenRoute
+  '/collections/women': typeof CollectionsWomenRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal/archive': typeof JournalArchiveRoute
   '/journal/issue-01': typeof JournalIssue01Route
   '/journal/visual-notes': typeof JournalVisualNotesRoute
+  '/pieces/$slug': typeof PiecesSlugRoute
+  '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/journal/category/$category': typeof JournalCategoryCategoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$section': typeof SectionRoute
+  '/men': typeof MenRoute
+  '/objects': typeof ObjectsRoute
   '/the-house': typeof TheHouseRoute
+  '/women': typeof WomenRoute
+  '/collections/$slug': typeof CollectionsSlugRoute
+  '/collections/accessories': typeof CollectionsAccessoriesRoute
+  '/collections/archive': typeof CollectionsArchiveRoute
+  '/collections/bags': typeof CollectionsBagsRoute
+  '/collections/footwear': typeof CollectionsFootwearRoute
+  '/collections/men': typeof CollectionsMenRoute
+  '/collections/women': typeof CollectionsWomenRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal/archive': typeof JournalArchiveRoute
   '/journal/issue-01': typeof JournalIssue01Route
   '/journal/visual-notes': typeof JournalVisualNotesRoute
+  '/pieces/$slug': typeof PiecesSlugRoute
+  '/collections': typeof CollectionsIndexRoute
   '/journal': typeof JournalIndexRoute
   '/journal/category/$category': typeof JournalCategoryCategoryRoute
 }
@@ -98,12 +201,25 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$section': typeof SectionRoute
+  '/collections': typeof CollectionsRouteWithChildren
   '/journal': typeof JournalRouteWithChildren
+  '/men': typeof MenRoute
+  '/objects': typeof ObjectsRoute
   '/the-house': typeof TheHouseRoute
+  '/women': typeof WomenRoute
+  '/collections/$slug': typeof CollectionsSlugRoute
+  '/collections/accessories': typeof CollectionsAccessoriesRoute
+  '/collections/archive': typeof CollectionsArchiveRoute
+  '/collections/bags': typeof CollectionsBagsRoute
+  '/collections/footwear': typeof CollectionsFootwearRoute
+  '/collections/men': typeof CollectionsMenRoute
+  '/collections/women': typeof CollectionsWomenRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal/archive': typeof JournalArchiveRoute
   '/journal/issue-01': typeof JournalIssue01Route
   '/journal/visual-notes': typeof JournalVisualNotesRoute
+  '/pieces/$slug': typeof PiecesSlugRoute
+  '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/journal/category/$category': typeof JournalCategoryCategoryRoute
 }
@@ -112,35 +228,73 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$section'
+    | '/collections'
     | '/journal'
+    | '/men'
+    | '/objects'
     | '/the-house'
+    | '/women'
+    | '/collections/$slug'
+    | '/collections/accessories'
+    | '/collections/archive'
+    | '/collections/bags'
+    | '/collections/footwear'
+    | '/collections/men'
+    | '/collections/women'
     | '/journal/$slug'
     | '/journal/archive'
     | '/journal/issue-01'
     | '/journal/visual-notes'
+    | '/pieces/$slug'
+    | '/collections/'
     | '/journal/'
     | '/journal/category/$category'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/$section'
+    | '/men'
+    | '/objects'
     | '/the-house'
+    | '/women'
+    | '/collections/$slug'
+    | '/collections/accessories'
+    | '/collections/archive'
+    | '/collections/bags'
+    | '/collections/footwear'
+    | '/collections/men'
+    | '/collections/women'
     | '/journal/$slug'
     | '/journal/archive'
     | '/journal/issue-01'
     | '/journal/visual-notes'
+    | '/pieces/$slug'
+    | '/collections'
     | '/journal'
     | '/journal/category/$category'
   id:
     | '__root__'
     | '/'
     | '/$section'
+    | '/collections'
     | '/journal'
+    | '/men'
+    | '/objects'
     | '/the-house'
+    | '/women'
+    | '/collections/$slug'
+    | '/collections/accessories'
+    | '/collections/archive'
+    | '/collections/bags'
+    | '/collections/footwear'
+    | '/collections/men'
+    | '/collections/women'
     | '/journal/$slug'
     | '/journal/archive'
     | '/journal/issue-01'
     | '/journal/visual-notes'
+    | '/pieces/$slug'
+    | '/collections/'
     | '/journal/'
     | '/journal/category/$category'
   fileRoutesById: FileRoutesById
@@ -148,8 +302,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SectionRoute: typeof SectionRoute
+  CollectionsRoute: typeof CollectionsRouteWithChildren
   JournalRoute: typeof JournalRouteWithChildren
+  MenRoute: typeof MenRoute
+  ObjectsRoute: typeof ObjectsRoute
   TheHouseRoute: typeof TheHouseRoute
+  WomenRoute: typeof WomenRoute
+  PiecesSlugRoute: typeof PiecesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -168,11 +327,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collections': {
+      id: '/collections'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof CollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journal': {
       id: '/journal'
       path: '/journal'
       fullPath: '/journal'
       preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/men': {
+      id: '/men'
+      path: '/men'
+      fullPath: '/men'
+      preLoaderRoute: typeof MenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/objects': {
+      id: '/objects'
+      path: '/objects'
+      fullPath: '/objects'
+      preLoaderRoute: typeof ObjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/the-house': {
@@ -181,6 +361,69 @@ declare module '@tanstack/react-router' {
       fullPath: '/the-house'
       preLoaderRoute: typeof TheHouseRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/women': {
+      id: '/women'
+      path: '/women'
+      fullPath: '/women'
+      preLoaderRoute: typeof WomenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections/': {
+      id: '/collections/'
+      path: '/'
+      fullPath: '/collections/'
+      preLoaderRoute: typeof CollectionsIndexRouteImport
+      parentRoute: typeof CollectionsRoute
+    }
+    '/collections/$slug': {
+      id: '/collections/$slug'
+      path: '/$slug'
+      fullPath: '/collections/$slug'
+      preLoaderRoute: typeof CollectionsSlugRouteImport
+      parentRoute: typeof CollectionsRoute
+    }
+    '/collections/accessories': {
+      id: '/collections/accessories'
+      path: '/accessories'
+      fullPath: '/collections/accessories'
+      preLoaderRoute: typeof CollectionsAccessoriesRouteImport
+      parentRoute: typeof CollectionsRoute
+    }
+    '/collections/archive': {
+      id: '/collections/archive'
+      path: '/archive'
+      fullPath: '/collections/archive'
+      preLoaderRoute: typeof CollectionsArchiveRouteImport
+      parentRoute: typeof CollectionsRoute
+    }
+    '/collections/bags': {
+      id: '/collections/bags'
+      path: '/bags'
+      fullPath: '/collections/bags'
+      preLoaderRoute: typeof CollectionsBagsRouteImport
+      parentRoute: typeof CollectionsRoute
+    }
+    '/collections/footwear': {
+      id: '/collections/footwear'
+      path: '/footwear'
+      fullPath: '/collections/footwear'
+      preLoaderRoute: typeof CollectionsFootwearRouteImport
+      parentRoute: typeof CollectionsRoute
+    }
+    '/collections/men': {
+      id: '/collections/men'
+      path: '/men'
+      fullPath: '/collections/men'
+      preLoaderRoute: typeof CollectionsMenRouteImport
+      parentRoute: typeof CollectionsRoute
+    }
+    '/collections/women': {
+      id: '/collections/women'
+      path: '/women'
+      fullPath: '/collections/women'
+      preLoaderRoute: typeof CollectionsWomenRouteImport
+      parentRoute: typeof CollectionsRoute
     }
     '/journal/': {
       id: '/journal/'
@@ -217,6 +460,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JournalVisualNotesRouteImport
       parentRoute: typeof JournalRoute
     }
+    '/pieces/$slug': {
+      id: '/pieces/$slug'
+      path: '/pieces/$slug'
+      fullPath: '/pieces/$slug'
+      preLoaderRoute: typeof PiecesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journal/category/$category': {
       id: '/journal/category/$category'
       path: '/category/$category'
@@ -226,6 +476,32 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface CollectionsRouteChildren {
+  CollectionsSlugRoute: typeof CollectionsSlugRoute
+  CollectionsAccessoriesRoute: typeof CollectionsAccessoriesRoute
+  CollectionsArchiveRoute: typeof CollectionsArchiveRoute
+  CollectionsBagsRoute: typeof CollectionsBagsRoute
+  CollectionsFootwearRoute: typeof CollectionsFootwearRoute
+  CollectionsMenRoute: typeof CollectionsMenRoute
+  CollectionsWomenRoute: typeof CollectionsWomenRoute
+  CollectionsIndexRoute: typeof CollectionsIndexRoute
+}
+
+const CollectionsRouteChildren: CollectionsRouteChildren = {
+  CollectionsSlugRoute: CollectionsSlugRoute,
+  CollectionsAccessoriesRoute: CollectionsAccessoriesRoute,
+  CollectionsArchiveRoute: CollectionsArchiveRoute,
+  CollectionsBagsRoute: CollectionsBagsRoute,
+  CollectionsFootwearRoute: CollectionsFootwearRoute,
+  CollectionsMenRoute: CollectionsMenRoute,
+  CollectionsWomenRoute: CollectionsWomenRoute,
+  CollectionsIndexRoute: CollectionsIndexRoute,
+}
+
+const CollectionsRouteWithChildren = CollectionsRoute._addFileChildren(
+  CollectionsRouteChildren,
+)
 
 interface JournalRouteChildren {
   JournalSlugRoute: typeof JournalSlugRoute
@@ -251,8 +527,13 @@ const JournalRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SectionRoute: SectionRoute,
+  CollectionsRoute: CollectionsRouteWithChildren,
   JournalRoute: JournalRouteWithChildren,
+  MenRoute: MenRoute,
+  ObjectsRoute: ObjectsRoute,
   TheHouseRoute: TheHouseRoute,
+  WomenRoute: WomenRoute,
+  PiecesSlugRoute: PiecesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

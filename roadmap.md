@@ -1,10 +1,11 @@
-# BHUNIA JOURNAL completion
+# BHUNIA Collections milestone
 
-- [x] Restore all six complete approved manuscripts and supplied references.
-- [x] Audit and refine Journal routes, navigation, metadata and conceptual-image labels.
-- [x] Expand content, route, heritage and no-commerce tests.
-- [x] Run tests, automatic build and targeted lint; inspect desktop, 390px and 320px previews.
-- [x] Update both milestone documents with verified results and remaining limitations.
-- [x] Commit the completed Journal work without publishing or deploying.
+- [x] Inspect the existing shell, tokens, editorial pages and documentation.
+- [ ] Implement Collections landing, five distinct departments and truthful Collection Archive.
+- [ ] Implement data-ready Collection and category-aware Piece presentations with empty/error states.
+- [ ] Connect navigation and preserve legacy department/object URLs.
+- [ ] Add and run scope, publication, policy and routing tests; check targeted lint and automatic build.
+- [ ] Verify desktop, 390px and 320px navigation, images, empty states and layouts.
+- [ ] Update project documentation with actual results and limitations; commit without publishing.
 
-Verification: 11 tests pass across four files; targeted Journal lint passes; automatic build OK; 51 browser route checks pass at 1440px, 390px and 320px with no horizontal overflow or browser errors. Manuscript comparison confirms every introduction and all 36 section bodies match the approved source. No full screen-reader audit has been performed; imagery remains conceptual and illustrative.
+No approved collections or pieces are supplied: public records remain empty; explicitly labelled presentation previews demonstrate templates without invented designs.
