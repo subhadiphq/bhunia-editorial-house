@@ -1,8 +1,8 @@
 # BHUNIA — Master Website Design & Development Blueprint
 
 **Project:** BHUNIA / FASHION HOUSE — design-source workspace
-**Status:** Living document. Stage 1 (design foundation + shell + homepage) completed as first pass; Stage 2 (The House and BHUNIA JOURNAL) completed; remaining page work pending.
-**Last updated:** 2026-11-27
+**Status:** Living document. Stage 1 (design foundation + shell + homepage) completed as first pass; Stage 2 (The House and BHUNIA JOURNAL) and Stage 3 (Collections and departments) completed; remaining page work pending.
+**Last updated:** 2026-11-29
 
 ---
 
@@ -22,8 +22,8 @@ This project is the **visual / UI-UX design source** for BHUNIA FASHION HOUSE. I
 |---|---|
 | Name | **BHUNIA / FASHION HOUSE** |
 | Tagline | **ROOTED IN THE EARTH. CRAFTED IN SILENCE.** |
-| Creative direction | Architectural Minimalism × Quiet Luxury × restrained Avant-Garde |
-| Positioning | Architectural Practical Luxury — a high-end **editorial digital fashion house**, not a conventional ecommerce shop |
+| Creative direction | Architectural Practical Luxury × Quiet Luxury × restrained Avant-Garde; minimalism is one possible influence, never a universal constraint |
+| Positioning | A high-end **editorial digital fashion house** with a global range of original design languages and cultural perspectives, not a conventional ecommerce shop or an India-only creative scope |
 | Charcoal | `#171717` |
 | Warm ivory | `#F3F0E8` |
 | Muted stone | `#A69F91` |
@@ -35,6 +35,8 @@ Design tokens and typography utilities live in `src/styles.css`; components use 
 ## 3. Editorial-first design principles
 
 - The **entire website is editorial-first**, with **page-specific visual identities**: each page has its own layout logic, scale, and tone.
+- Collections may explore Indian and other global cultures, contemporary design, traditional reinterpretation, expressive, artistic, experimental, minimal and functional directions. Originality, premium quality, craftsmanship, functionality, design integrity and thoughtful curation are the unifying ambitions—not unverified production claims.
+- Collections terminology: **House Collection** (major creative body), **Department** (Men/Women/Bags/Accessories/Footwear), **Category** (department scope), **Piece** (individual original design), **Edition** (production/exclusivity policy), and **Collection Archive** (past collections).
 - **No generic ecommerce templates**, no repeated two-column/grid layouts across pages, no excessive explanatory copy.
 - Sharp corners, thin dividing lines, no gradients, no decorative shadows.
 - Light editorial serif (Cormorant Garamond) for headlines; precise sans-serif (Geist) for body text.
@@ -107,7 +109,7 @@ Design tokens and typography utilities live in `src/styles.css`; components use 
 |---|---|---|
 | 1 | Design foundation (tokens, typography), site shell (header, footer, mobile menu), homepage | **Completed — first pass** |
 | 2 | Editorial pages: The House; Journal index, Issue 01, six articles, categories, archive and visual notes | **Completed** |
-| 3 | Collections index/detail and departments: Men, Women, Bags, Accessories, Footwear | Pending |
+| 3 | Collections index/detail and departments: Men, Women, Bags, Accessories, Footwear | **Completed — design-source presentation, empty approved records and labelled preview templates** |
 | 4 | Product Details page | Pending |
 | 5 | Application Access and private Invitation states | Pending |
 | 6 | Archive and Owner Registry | Pending |

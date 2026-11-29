@@ -132,7 +132,7 @@ function JournalHome() {
           <p className="eyebrow text-muted-foreground">Continue</p>
           <p className="display-md mt-4 group-hover:opacity-70">The House</p>
         </Link>
-        <Link to="/$section" params={{ section: "collections" }} className="group border-t pt-6">
+        <Link to="/collections" className="group border-t pt-6">
           <p className="eyebrow text-muted-foreground">Continue</p>
           <p className="display-md mt-4 group-hover:opacity-70">Collections</p>
         </Link>

@@ -441,8 +441,7 @@ function Closing() {
             className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:gap-10"
           >
             <Link
-              to="/$section"
-              params={{ section: "collections" }}
+              to="/collections"
               className="eyebrow link-quiet inline-flex min-h-12 items-center gap-4 border-b border-current"
             >
               Explore Collections

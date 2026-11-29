@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ConceptLabel } from "@/components/site/ConceptLabel";
+import { SiteLink } from "@/components/site/SiteLink";
 import hero from "@/assets/hero-campaign.jpg";
 import study from "@/assets/collection-study.jpg";
 import weave from "@/assets/material-weave.jpg";
@@ -85,7 +86,7 @@ function CollectionStudy() {
           <p className="mt-8 max-w-sm text-sm leading-relaxed text-muted-foreground">
             A study in daily structure. Not a confirmed release — pieces, materials and timing are not yet decided.
           </p>
-          <Link to="/$section" params={{ section: "collections" }} className="eyebrow mt-10 inline-flex min-h-12 items-center border-b border-foreground">View the study</Link>
+          <Link to="/collections" className="eyebrow mt-10 inline-flex min-h-12 items-center border-b border-foreground">View the study</Link>
         </div>
       </div>
     </section>
@@ -104,7 +105,7 @@ function Entries() {
       <h2 id="entries-title" className="sr-only">Enter by line</h2>
       <div className="grid gap-x-6 gap-y-14 md:grid-cols-12">
         {entries.map((e, i) => (
-          <Link key={e.slug} to="/$section" params={{ section: e.slug }}
+          <SiteLink key={e.slug} slug={e.slug}
             className={`group block ${i === 0 ? "md:col-span-5" : i === 1 ? "md:col-span-4 md:mt-40" : "md:col-span-3 md:mt-16"}`}>
             <div className="overflow-hidden">
               <img src={e.img} width={896} height={1152} loading="lazy" alt={e.alt} className="img-reveal aspect-[7/9] w-full object-cover" />
@@ -114,7 +115,7 @@ function Entries() {
               <span className="caption text-muted-foreground">0{i + 1}</span>
             </div>
             {e.note && <p className="caption mt-1 text-muted-foreground">{e.note} — forthcoming</p>}
-          </Link>
+          </SiteLink>
         ))}
       </div>
     </section>
@@ -182,7 +183,7 @@ function JournalArchive() {
           <li className="flex justify-between py-3"><span>Owner Registry</span><span>Anonymous</span></li>
         </ul>
         <div className="mt-6 flex flex-col">
-          <Link to="/$section" params={{ section: "archive" }} className="eyebrow link-quiet inline-flex min-h-11 items-center self-start">The archive</Link>
+          <Link to="/collections/archive" className="eyebrow link-quiet inline-flex min-h-11 items-center self-start">The archive</Link>
           <Link to="/$section" params={{ section: "owner-registry" }} className="eyebrow link-quiet inline-flex min-h-11 items-center self-start">Owner Registry</Link>
         </div>
       </aside>

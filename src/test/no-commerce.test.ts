@@ -21,4 +21,16 @@ describe("business-model guardrails", () => {
       .join("\n");
     expect(src).not.toMatch(/add to (cart|bag)|buy now|checkout|\bbasket\b|(?<!open-)\bcart\b/i);
   });
+
+  it("keeps Collections free of application forms, payments, persistence and integrations", () => {
+    const sourceFiles = [
+      ...files("src/components/collections"),
+      ...files("src/routes").filter((file) => /collections|pieces|objects|men|women/.test(file)),
+      "src/lib/collections.ts",
+    ];
+    const src = sourceFiles.map((file) => readFileSync(file, "utf8")).join("\n");
+    expect(src).not.toMatch(
+      /<form|<input|<textarea|onSubmit|stripe|payment|localStorage|sessionStorage|fetch\(|supabase/i,
+    );
+  });
 });

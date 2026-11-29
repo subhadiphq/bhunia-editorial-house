@@ -1,7 +1,7 @@
 # BHUNIA — Design Milestone Tracker
 
 Tracks progress against the staged roadmap in [BHUNIA-MASTER-BLUEPRINT.md](./BHUNIA-MASTER-BLUEPRINT.md).
-**Last updated:** 2026-11-27
+**Last updated:** 2026-11-29
 
 ---
 
@@ -9,6 +9,7 @@ Tracks progress against the staged roadmap in [BHUNIA-MASTER-BLUEPRINT.md](./BHU
 
 - **Stage 1 — Design foundation + shell + homepage: COMPLETED (first pass).**
 - **Stage 2 — The House and BHUNIA JOURNAL: COMPLETED.**
+- **Stage 3 — Collections and five departments: COMPLETED (design-source presentation).**
 - **All other remaining page work: PENDING.**
 - Workspace remains design source only: no backend, auth, payments, email, analytics, or persistence. GitHub intentionally not connected. Nothing published or deployed.
 
@@ -60,9 +61,31 @@ Verified: 11 tests across four files pass, including exact manuscript structure,
 
 Limitations: all imagery remains AI-generated, conceptual and illustrative; no real family/shop archive photographs or actual BHUNIA product imagery. Reference links are the owner-supplied sources, not a new independent research audit. No full screen-reader audit or complete keyboard-only walkthrough was performed. Collections and other unbuilt sections remain holding pages.
 
-### Stage 3 — Collections & departments (Men, Women, Bags, Accessories, Footwear) ⬜ Pending
+### Stage 3 — Collections & departments (Men, Women, Bags, Accessories, Footwear) ✅ Completed (2026-11-29)
 
-Note: keep old `/objects` compatibility when splitting into separate object categories.
+Delivered:
+
+- `/collections` with a campaign opening, creative-independence statement, truthful featured-presentation empty state, five department entries, Collection Archive entry, edition principles and related Journal / The House links.
+- Distinct `/collections/men`, `/collections/women`, `/collections/bags`, `/collections/accessories` and `/collections/footwear` department compositions with their exact approved category scopes and interactive, accessible category filters.
+- `/collections/archive` with a truthful empty archive, plus `/collections/preview` as an explicitly unpopulated, `noindex` Collection Detail template.
+- `/pieces/preview` as an explicitly unpopulated, category-aware Piece presentation with neutral imagery, missing-information states and no live access claims.
+- Browser-safe presentation contracts in `src/lib/collections.ts`: House Collection, Department, Category, Piece and Edition terminology; publication, legal-readiness, collection-membership and category-validation gates. Public records remain empty because no approved collection or Piece content was supplied.
+- Shared navigation through `src/components/site/SiteLink.tsx`; desktop Objects department links, purpose-built mobile department links, footer department destinations and keyboard focus containment. Existing homepage, The House and Journal links now lead to the completed Collections destinations without editorial-content rewrites.
+- Compatibility preserved: `/men` and `/women` redirect permanently to their department pages; `/objects` remains an Objects hub linking to Bags, Accessories and Footwear.
+- Reduced-motion handling now removes both animation/transition duration and delay so mobile-menu content is immediately visible.
+
+Verified:
+
+- 33 tests across six files pass, including route rendering for every Collections/department/archive/preview page, mobile department navigation and Escape/focus behaviour, exact category scopes, publication/legal-readiness gates, Piece/category integrity, compatibility route resolution and no-commerce/no-persistence safeguards.
+- Targeted lint passes for all Collections, navigation and new test files. Automatic production build and typecheck report `build OK`.
+- Playwright checked 48 route/viewport combinations at 1440px, 1536px, 390px and 320px: one semantic page heading, complete metadata, loaded images, meaningful alt text, conceptual captions, valid link targets, no horizontal overflow and no console/runtime errors.
+- Desktop skip-link and keyboard Objects-submenu navigation passed. Mobile focus wrapping, Escape focus restoration, department navigation and immediate reduced-motion visibility passed. Representative desktop/mobile screenshots were visually inspected.
+
+Limitations:
+
+- No approved House Collection, Piece, material, release, edition or availability records exist; preview routes demonstrate structure only and do not represent original BHUNIA designs.
+- Existing imagery remains conceptual AI illustration. No full screen-reader audit was performed; automated and keyboard checks do not replace one.
+- Full-project lint still reports 49 pre-existing formatting errors and six Fast Refresh warnings in unrelated legacy shell/homepage/UI files. Those files were not reformatted. The route-rendering test harness also emits jsdom-only document-shell warnings; the real-browser pass has no console errors.
 
 ### Stage 4 — Product Details ⬜ Pending
 
@@ -88,4 +111,4 @@ Separate GitHub branch/PR with tests into the canonical project; no merge/publis
 
 ## Recommended next milestone
 
-**Stage 3 — Collections & departments** is the next planned milestone. Stage 5 — Application Access remains an optional earlier priority if requested, due to its sensitive selection, fee and refund rules.
+**Stage 4 — Piece detail content and final presentation** is the next planned milestone; its unpopulated, category-aware template is already delivered. Stage 5 — Application Access remains an optional earlier priority if requested, due to its sensitive selection, fee and refund rules.
