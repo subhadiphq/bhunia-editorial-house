@@ -112,3 +112,11 @@ Separate GitHub branch/PR with tests into the canonical project; no merge/publis
 ## Recommended next milestone
 
 **Stage 4 — Piece detail content and final presentation** is the next planned milestone; its unpopulated, category-aware template is already delivered. Stage 5 — Application Access remains an optional earlier priority if requested, due to its sensitive selection, fee and refund rules.
+
+### Collections QA pass (2026-11-30)
+- Routes checked in Chromium at 1440, 1536, 390 and 320px (68 route/width combinations): /, /the-house, /journal, /collections, five departments, /collections/archive, /collections/preview, /pieces/preview, unknown collection/piece slugs, and legacy /men, /women, /objects.
+- Results: no horizontal overflow, no images without alt text, no broken images, exactly one h1 per page, no links without a destination, no runtime or console errors. Unknown slugs correctly return a 404 with the "unavailable" page.
+- Automated: 33/33 tests pass; targeted Collections lint clean; production build passes.
+- No code changes were needed in this pass.
+- Pre-existing, unrelated: full-project lint reports 49 Prettier formatting errors in legacy files (e.g. src/components/site/ConceptLabel.tsx, Wordmark.tsx), left untouched.
+- Remaining limits: imagery is conceptual AI illustration; no approved House Collection or Piece records exist, so detail pages show labelled previews only; no full screen-reader audit.
