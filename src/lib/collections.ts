@@ -1,3 +1,5 @@
+import type { PieceDetailFields } from "./piece-contract";
+
 // Browser-safe presentation contracts. Empty by design: no approved House records supplied.
 export const departments = {
   men: {
@@ -101,7 +103,7 @@ export interface HouseCollection {
   editionNotes?: string;
   accessInformation?: string;
 }
-export interface Piece {
+export interface Piece extends PieceDetailFields {
   slug: string;
   name: string;
   reference: string;
@@ -111,7 +113,7 @@ export interface Piece {
   approved: boolean;
   published: boolean;
   story: string;
-  images: EditorialImage[];
+  images: (EditorialImage & { approved?: boolean })[];
   verifiedMaterial?: string;
   verifiedConstruction?: string;
   fitOrDimensions?: string;
@@ -151,6 +153,7 @@ export function publishedPieces(
     (piece) =>
       piece.approved &&
       piece.published &&
+      (!piece.specifications || piece.specifications.department === piece.department) &&
       publishedCollections(collections).some(
         (c) =>
           c.slug === piece.collectionSlug &&

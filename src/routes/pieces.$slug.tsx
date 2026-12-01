@@ -1,13 +1,8 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import {
-  collectionHead,
-  departments,
-  getPiece,
-  isDepartment,
-  type DepartmentSlug,
-} from "@/lib/collections";
+import { departments, getPiece, isDepartment, type DepartmentSlug } from "@/lib/collections";
 import { Unavailable } from "@/components/collections/CollectionParts";
-import { PiecePresentation } from "@/components/collections/PresentationTemplates";
+import { PiecePresentation } from "@/components/collections/PiecePresentation";
+import { pieceHead } from "@/lib/piece-presentation";
 export const Route = createFileRoute("/pieces/$slug")({
   validateSearch: (
     input: Record<string, unknown>,
@@ -29,18 +24,7 @@ export const Route = createFileRoute("/pieces/$slug")({
     if (!piece) throw notFound();
     return piece;
   },
-  head: ({ params, loaderData }) => {
-    const head = collectionHead(
-      loaderData?.name ??
-        (params.slug === "preview" ? "Piece presentation preview" : "Piece unavailable"),
-      loaderData?.story ??
-        "An unpopulated, category-aware Piece presentation in the BHUNIA design source. No original design is implied.",
-      `/pieces/${encodeURIComponent(params.slug)}`,
-    );
-    return loaderData
-      ? head
-      : { ...head, meta: [...head.meta, { name: "robots", content: "noindex" }] };
-  },
+  head: ({ params, loaderData }) => pieceHead(loaderData, params.slug),
   notFoundComponent: () => <Unavailable piece />,
   errorComponent: () => <Unavailable piece error />,
   component: PieceDetail,

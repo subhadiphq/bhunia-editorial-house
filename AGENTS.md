@@ -36,3 +36,6 @@ use the editor.
 - Completed editorial pages use dedicated static routes and explicit shared-shell links; this lets the remaining holding pages stay intact.
 - Verified House heritage facts live in src/lib/house.ts with focused tests, keeping the family trade date separate from the unknown house founding year.
 - Never add public purchase controls (cart, add to cart, buy now, checkout); src/test/no-commerce.test.ts guards this.
+
+- Piece detail uses optional discriminated specifications and independent price/access/image approval gates; this keeps unknown data absent and commercial readiness separate from publication.
+- Piece gallery uses existing Button controls and Radix dialog primitives with semantic tokens; this provides keyboard navigation and managed lightbox focus without changing legacy UI.

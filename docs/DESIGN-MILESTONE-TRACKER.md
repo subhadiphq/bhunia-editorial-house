@@ -1,7 +1,7 @@
 # BHUNIA — Design Milestone Tracker
 
 Tracks progress against the staged roadmap in [BHUNIA-MASTER-BLUEPRINT.md](./BHUNIA-MASTER-BLUEPRINT.md).
-**Last updated:** 2026-11-29
+**Last updated:** 2026-12-01
 
 ---
 
@@ -87,11 +87,11 @@ Limitations:
 - Existing imagery remains conceptual AI illustration. No full screen-reader audit was performed; automated and keyboard checks do not replace one.
 - Full-project lint still reports 49 pre-existing formatting errors and six Fast Refresh warnings in unrelated legacy shell/homepage/UI files. Those files were not reformatted. The route-rendering test harness also emits jsdom-only document-shell warnings; the real-browser pass has no console errors.
 
-### Stage 4 — Product Details ⬜ Pending
+### Stage 4 — Piece Detail Experience — verification in progress
 
 ### Stage 5 — Application Access & private Invitation states ⬜ Pending
 
-Sensitive rules to honour: selection-not-guaranteed disclosure before applying; fee buys no priority; full refund for non-selected applicants; fee amount/currency/terms/refund period/provider/invitation expiry are undecided placeholders; forfeiture rule stays inactive until legal approval; form non-persistent (mock IDs/success only).
+Sensitive rules to honour: selection is not guaranteed; fee buys no priority. Latest proposed House policy: Application Fee is NON-REFUNDABLE, including non-selection; a selected applicant declining or failing to acquire by the stated deadline forfeits the fee and is barred from reapplying. Neither term is active or legally binding before legal counsel review and fair exception/appeal handling. Fee amount/currency/charging terms/provider/deadline/invitation expiry remain undecided. Piece-specific approved exact price is separate from Application Fee; approximate brand positioning is never a Piece price. No fee or forfeiture processing is implemented.
 
 ### Stage 6 — Archive & Owner Registry ⬜ Pending
 

@@ -2,7 +2,7 @@
 
 **Project:** BHUNIA / FASHION HOUSE — design-source workspace
 **Status:** Living document. Stage 1 (design foundation + shell + homepage) completed as first pass; Stage 2 (The House and BHUNIA JOURNAL) and Stage 3 (Collections and departments) completed; remaining page work pending.
-**Last updated:** 2026-11-29
+**Last updated:** 2026-12-01
 
 ---
 
@@ -56,7 +56,7 @@ Design tokens and typography utilities live in `src/styles.css`; components use 
 - Bags
 - Accessories
 - Footwear
-- Product Details
+- Piece Detail Experience
 - Application Access
 - Invitation states (private)
 - Archive
@@ -84,9 +84,9 @@ Design tokens and typography utilities live in `src/styles.css`; components use 
 - The application form remains **non-persistent in design source**: no real applicant data, no real Application ID, no real success state, email, payment, refund, or registry. Any such element shown is a clearly labelled mock.
 - **Before applying**, the page must disclose that **selection is not guaranteed and rejection is possible**.
 - The **Application Fee does not buy priority**, and **paying more cannot improve selection**.
-- **Non-selected applicants are due a full fee refund.**
-- Undecided placeholders (do not invent values): fee amount, currency, exact charging terms, refund period, payment provider, and invitation expiry.
-- The **selected-but-no-purchase forfeiture / permanent-ineligibility rule must not be activated or presented as binding** until legal counsel approves it and fair exception/appeal handling is defined.
+- **Latest proposed House rule: the Application Fee is NON-REFUNDABLE, including when an applicant is not selected. This is not active or legally binding; it requires legal counsel review and fair exception/appeal handling.**
+- Undecided placeholders (do not invent values): fee amount, currency, exact charging terms, payment provider, selection/purchase deadline, and invitation expiry.
+- **Proposed rule:** a selected applicant who declines or fails to acquire by the stated deadline forfeits the Application Fee and is barred from reapplying. This and the non-refundable fee rule **must not be activated or presented as binding** until legal counsel review and fair exception/appeal handling are defined. Piece-specific approved exact price is separate from Application Fee; approximate brand positioning is not a Piece price.
 
 ---
 
@@ -110,7 +110,7 @@ Design tokens and typography utilities live in `src/styles.css`; components use 
 | 1 | Design foundation (tokens, typography), site shell (header, footer, mobile menu), homepage | **Completed — first pass** |
 | 2 | Editorial pages: The House; Journal index, Issue 01, six articles, categories, archive and visual notes | **Completed** |
 | 3 | Collections index/detail and departments: Men, Women, Bags, Accessories, Footwear | **Completed — design-source presentation, empty approved records and labelled preview templates** |
-| 4 | Product Details page | Pending |
+| 4 | Piece Detail Experience page | Pending |
 | 5 | Application Access and private Invitation states | Pending |
 | 6 | Archive and Owner Registry | Pending |
 | 7 | Support and policies: Contact, FAQ, Privacy, Terms, Shipping & Returns | Pending |
