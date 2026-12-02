@@ -1,7 +1,7 @@
 # BHUNIA — Design Milestone Tracker
 
 Tracks progress against the staged roadmap in [BHUNIA-MASTER-BLUEPRINT.md](./BHUNIA-MASTER-BLUEPRINT.md).
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-02
 
 ---
 
@@ -10,6 +10,7 @@ Tracks progress against the staged roadmap in [BHUNIA-MASTER-BLUEPRINT.md](./BHU
 - **Stage 1 — Design foundation + shell + homepage: COMPLETED (first pass).**
 - **Stage 2 — The House and BHUNIA JOURNAL: COMPLETED.**
 - **Stage 3 — Collections and five departments: COMPLETED (design-source presentation).**
+- **Stage 4 — Piece Detail Experience: COMPLETED (unpopulated, gated template).**
 - **All other remaining page work: PENDING.**
 - Workspace remains design source only: no backend, auth, payments, email, analytics, or persistence. GitHub intentionally not connected. Nothing published or deployed.
 
@@ -87,7 +88,13 @@ Limitations:
 - Existing imagery remains conceptual AI illustration. No full screen-reader audit was performed; automated and keyboard checks do not replace one.
 - Full-project lint still reports 49 pre-existing formatting errors and six Fast Refresh warnings in unrelated legacy shell/homepage/UI files. Those files were not reformatted. The route-rendering test harness also emits jsdom-only document-shell warnings; the real-browser pass has no console errors.
 
-### Stage 4 — Piece Detail Experience — verification in progress
+### Stage 4 — Piece Detail Experience ✅ Completed (2026-12-02)
+
+- `/pieces/$slug` with `/pieces/preview` (noindex): breadcrumb Collections → Department → Piece, identity panel, Commercial & Access panel, accessible gallery (thumbnails, arrow keys, Radix enlarged-image dialog with Escape and focus return) with neutral empty state, Design Story, Material & Craftsmanship, Function & Use, category-aware specifications for all five departments (cm/inch only when real values exist), Edition & Ownership policy, related content only from approved records, Department/Collections/Archive navigation.
+- Gates: publication requires approved + published + valid parent House Collection/department/category; price requires separate approval plus valid amount/currency; access requires approval and legal readiness of Piece and Collection; images require approval, alt, caption and dimensions. Public House Collection and Piece arrays remain empty.
+- Fix: Piece query validation now always overrides `category`, so an out-of-scope value (e.g. footwear `Boots`) can no longer pass through from the root route's raw search.
+- Verification: 49/49 tests pass (8 files); typecheck clean; targeted lint clean; production build OK. Chromium QA at 1440, 1536, 390 and 320px: six preview query variants plus an unknown slug per width — exactly one h1, noindex present, no horizontal overflow, no broken or missing-alt images, no empty/`#` links, no forms or purchase/apply wording, no console/runtime errors; keyboard focus visible; footer navigation link exercised.
+- Limitations: no approved Pieces or real imagery, so the gallery and lightbox are verified only by the jsdom UI test, not in a real browser with images; no backend, application or fee flow; no full screen-reader audit.
 
 ### Stage 5 — Application Access & private Invitation states ⬜ Pending
 
@@ -111,7 +118,7 @@ Separate GitHub branch/PR with tests into the canonical project; no merge/publis
 
 ## Recommended next milestone
 
-**Stage 4 — Piece detail content and final presentation** is the next planned milestone; its unpopulated, category-aware template is already delivered. Stage 5 — Application Access remains an optional earlier priority if requested, due to its sensitive selection, fee and refund rules.
+**Stage 5 — Application Access & private Invitation states** (design-only, no live fee, payment or forfeiture processing; proposed non-refundable fee terms pending legal review).
 
 ### Collections QA pass (2026-11-30)
 - Routes checked in Chromium at 1440, 1536, 390 and 320px (68 route/width combinations): /, /the-house, /journal, /collections, five departments, /collections/archive, /collections/preview, /pieces/preview, unknown collection/piece slugs, and legacy /men, /women, /objects.

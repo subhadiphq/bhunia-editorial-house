@@ -6,7 +6,7 @@ import { pieceHead } from "@/lib/piece-presentation";
 export const Route = createFileRoute("/pieces/$slug")({
   validateSearch: (
     input: Record<string, unknown>,
-  ): { department?: DepartmentSlug; category?: string } => {
+  ): { department?: DepartmentSlug; category?: string | undefined } => {
     const department =
       typeof input["department"] === "string" && isDepartment(input["department"])
         ? input["department"]
@@ -16,7 +16,8 @@ export const Route = createFileRoute("/pieces/$slug")({
       (departments[department].categories as readonly string[]).includes(input["category"])
         ? input["category"]
         : undefined;
-    return { department, ...(category ? { category } : {}) };
+    // Always set category (undefined when invalid) so a raw, unvalidated parent value cannot leak through.
+    return { department, category };
   },
   loader: ({ params }) => {
     if (params.slug === "preview") return null;
