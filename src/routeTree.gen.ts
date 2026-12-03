@@ -10,11 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SectionRouteImport } from './routes/$section'
+import { Route as ApplicationAccessRouteImport } from './routes/application-access'
+import { Route as ApplicationTermsRouteImport } from './routes/application-terms'
+import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as MenRouteImport } from './routes/men'
 import { Route as ObjectsRouteImport } from './routes/objects'
+import { Route as OwnerRegistryRouteImport } from './routes/owner-registry'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ShippingReturnsRouteImport } from './routes/shipping-returns'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TheHouseRouteImport } from './routes/the-house'
 import { Route as WomenRouteImport } from './routes/women'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
@@ -25,6 +33,7 @@ import { Route as CollectionsBagsRouteImport } from './routes/collections.bags'
 import { Route as CollectionsFootwearRouteImport } from './routes/collections.footwear'
 import { Route as CollectionsMenRouteImport } from './routes/collections.men'
 import { Route as CollectionsWomenRouteImport } from './routes/collections.women'
+import { Route as InvitationsStateRouteImport } from './routes/invitations.$state'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as JournalArchiveRouteImport } from './routes/journal.archive'
@@ -38,14 +47,34 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SectionRoute = SectionRouteImport.update({
-  id: '/$section',
-  path: '/$section',
+const ApplicationAccessRoute = ApplicationAccessRouteImport.update({
+  id: '/application-access',
+  path: '/application-access',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApplicationTermsRoute = ApplicationTermsRouteImport.update({
+  id: '/application-terms',
+  path: '/application-terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchiveRoute = ArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionsRoute = CollectionsRouteImport.update({
   id: '/collections',
   path: '/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -61,6 +90,26 @@ const MenRoute = MenRouteImport.update({
 const ObjectsRoute = ObjectsRouteImport.update({
   id: '/objects',
   path: '/objects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerRegistryRoute = OwnerRegistryRouteImport.update({
+  id: '/owner-registry',
+  path: '/owner-registry',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShippingReturnsRoute = ShippingReturnsRouteImport.update({
+  id: '/shipping-returns',
+  path: '/shipping-returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TheHouseRoute = TheHouseRouteImport.update({
@@ -113,6 +162,11 @@ const CollectionsWomenRoute = CollectionsWomenRouteImport.update({
   path: '/women',
   getParentRoute: () => CollectionsRoute,
 } as any)
+const InvitationsStateRoute = InvitationsStateRouteImport.update({
+  id: '/invitations/$state',
+  path: '/invitations/$state',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JournalIndexRoute = JournalIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -151,11 +205,19 @@ const JournalCategoryCategoryRoute = JournalCategoryCategoryRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/$section': typeof SectionRoute
+  '/application-access': typeof ApplicationAccessRoute
+  '/application-terms': typeof ApplicationTermsRoute
+  '/archive': typeof ArchiveRoute
   '/collections': typeof CollectionsRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
   '/journal': typeof JournalRouteWithChildren
   '/men': typeof MenRoute
   '/objects': typeof ObjectsRoute
+  '/owner-registry': typeof OwnerRegistryRoute
+  '/privacy': typeof PrivacyRoute
+  '/shipping-returns': typeof ShippingReturnsRoute
+  '/terms': typeof TermsRoute
   '/the-house': typeof TheHouseRoute
   '/women': typeof WomenRoute
   '/collections/$slug': typeof CollectionsSlugRoute
@@ -165,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/collections/footwear': typeof CollectionsFootwearRoute
   '/collections/men': typeof CollectionsMenRoute
   '/collections/women': typeof CollectionsWomenRoute
+  '/invitations/$state': typeof InvitationsStateRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal/archive': typeof JournalArchiveRoute
   '/journal/issue-01': typeof JournalIssue01Route
@@ -176,9 +239,17 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$section': typeof SectionRoute
+  '/application-access': typeof ApplicationAccessRoute
+  '/application-terms': typeof ApplicationTermsRoute
+  '/archive': typeof ArchiveRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
   '/men': typeof MenRoute
   '/objects': typeof ObjectsRoute
+  '/owner-registry': typeof OwnerRegistryRoute
+  '/privacy': typeof PrivacyRoute
+  '/shipping-returns': typeof ShippingReturnsRoute
+  '/terms': typeof TermsRoute
   '/the-house': typeof TheHouseRoute
   '/women': typeof WomenRoute
   '/collections/$slug': typeof CollectionsSlugRoute
@@ -188,6 +259,7 @@ export interface FileRoutesByTo {
   '/collections/footwear': typeof CollectionsFootwearRoute
   '/collections/men': typeof CollectionsMenRoute
   '/collections/women': typeof CollectionsWomenRoute
+  '/invitations/$state': typeof InvitationsStateRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal/archive': typeof JournalArchiveRoute
   '/journal/issue-01': typeof JournalIssue01Route
@@ -200,11 +272,19 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/$section': typeof SectionRoute
+  '/application-access': typeof ApplicationAccessRoute
+  '/application-terms': typeof ApplicationTermsRoute
+  '/archive': typeof ArchiveRoute
   '/collections': typeof CollectionsRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
   '/journal': typeof JournalRouteWithChildren
   '/men': typeof MenRoute
   '/objects': typeof ObjectsRoute
+  '/owner-registry': typeof OwnerRegistryRoute
+  '/privacy': typeof PrivacyRoute
+  '/shipping-returns': typeof ShippingReturnsRoute
+  '/terms': typeof TermsRoute
   '/the-house': typeof TheHouseRoute
   '/women': typeof WomenRoute
   '/collections/$slug': typeof CollectionsSlugRoute
@@ -214,6 +294,7 @@ export interface FileRoutesById {
   '/collections/footwear': typeof CollectionsFootwearRoute
   '/collections/men': typeof CollectionsMenRoute
   '/collections/women': typeof CollectionsWomenRoute
+  '/invitations/$state': typeof InvitationsStateRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal/archive': typeof JournalArchiveRoute
   '/journal/issue-01': typeof JournalIssue01Route
@@ -227,11 +308,19 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/$section'
+    | '/application-access'
+    | '/application-terms'
+    | '/archive'
     | '/collections'
+    | '/contact'
+    | '/faq'
     | '/journal'
     | '/men'
     | '/objects'
+    | '/owner-registry'
+    | '/privacy'
+    | '/shipping-returns'
+    | '/terms'
     | '/the-house'
     | '/women'
     | '/collections/$slug'
@@ -241,6 +330,7 @@ export interface FileRouteTypes {
     | '/collections/footwear'
     | '/collections/men'
     | '/collections/women'
+    | '/invitations/$state'
     | '/journal/$slug'
     | '/journal/archive'
     | '/journal/issue-01'
@@ -252,9 +342,17 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/$section'
+    | '/application-access'
+    | '/application-terms'
+    | '/archive'
+    | '/contact'
+    | '/faq'
     | '/men'
     | '/objects'
+    | '/owner-registry'
+    | '/privacy'
+    | '/shipping-returns'
+    | '/terms'
     | '/the-house'
     | '/women'
     | '/collections/$slug'
@@ -264,6 +362,7 @@ export interface FileRouteTypes {
     | '/collections/footwear'
     | '/collections/men'
     | '/collections/women'
+    | '/invitations/$state'
     | '/journal/$slug'
     | '/journal/archive'
     | '/journal/issue-01'
@@ -275,11 +374,19 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/$section'
+    | '/application-access'
+    | '/application-terms'
+    | '/archive'
     | '/collections'
+    | '/contact'
+    | '/faq'
     | '/journal'
     | '/men'
     | '/objects'
+    | '/owner-registry'
+    | '/privacy'
+    | '/shipping-returns'
+    | '/terms'
     | '/the-house'
     | '/women'
     | '/collections/$slug'
@@ -289,6 +396,7 @@ export interface FileRouteTypes {
     | '/collections/footwear'
     | '/collections/men'
     | '/collections/women'
+    | '/invitations/$state'
     | '/journal/$slug'
     | '/journal/archive'
     | '/journal/issue-01'
@@ -301,13 +409,22 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  SectionRoute: typeof SectionRoute
+  ApplicationAccessRoute: typeof ApplicationAccessRoute
+  ApplicationTermsRoute: typeof ApplicationTermsRoute
+  ArchiveRoute: typeof ArchiveRoute
   CollectionsRoute: typeof CollectionsRouteWithChildren
+  ContactRoute: typeof ContactRoute
+  FaqRoute: typeof FaqRoute
   JournalRoute: typeof JournalRouteWithChildren
   MenRoute: typeof MenRoute
   ObjectsRoute: typeof ObjectsRoute
+  OwnerRegistryRoute: typeof OwnerRegistryRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ShippingReturnsRoute: typeof ShippingReturnsRoute
+  TermsRoute: typeof TermsRoute
   TheHouseRoute: typeof TheHouseRoute
   WomenRoute: typeof WomenRoute
+  InvitationsStateRoute: typeof InvitationsStateRoute
   PiecesSlugRoute: typeof PiecesSlugRoute
 }
 
@@ -320,11 +437,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$section': {
-      id: '/$section'
-      path: '/$section'
-      fullPath: '/$section'
-      preLoaderRoute: typeof SectionRouteImport
+    '/application-access': {
+      id: '/application-access'
+      path: '/application-access'
+      fullPath: '/application-access'
+      preLoaderRoute: typeof ApplicationAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/application-terms': {
+      id: '/application-terms'
+      path: '/application-terms'
+      fullPath: '/application-terms'
+      preLoaderRoute: typeof ApplicationTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/archive': {
+      id: '/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof ArchiveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collections': {
@@ -332,6 +463,20 @@ declare module '@tanstack/react-router' {
       path: '/collections'
       fullPath: '/collections'
       preLoaderRoute: typeof CollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -353,6 +498,34 @@ declare module '@tanstack/react-router' {
       path: '/objects'
       fullPath: '/objects'
       preLoaderRoute: typeof ObjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owner-registry': {
+      id: '/owner-registry'
+      path: '/owner-registry'
+      fullPath: '/owner-registry'
+      preLoaderRoute: typeof OwnerRegistryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shipping-returns': {
+      id: '/shipping-returns'
+      path: '/shipping-returns'
+      fullPath: '/shipping-returns'
+      preLoaderRoute: typeof ShippingReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/the-house': {
@@ -424,6 +597,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/collections/women'
       preLoaderRoute: typeof CollectionsWomenRouteImport
       parentRoute: typeof CollectionsRoute
+    }
+    '/invitations/$state': {
+      id: '/invitations/$state'
+      path: '/invitations/$state'
+      fullPath: '/invitations/$state'
+      preLoaderRoute: typeof InvitationsStateRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/journal/': {
       id: '/journal/'
@@ -526,13 +706,22 @@ const JournalRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  SectionRoute: SectionRoute,
+  ApplicationAccessRoute: ApplicationAccessRoute,
+  ApplicationTermsRoute: ApplicationTermsRoute,
+  ArchiveRoute: ArchiveRoute,
   CollectionsRoute: CollectionsRouteWithChildren,
+  ContactRoute: ContactRoute,
+  FaqRoute: FaqRoute,
   JournalRoute: JournalRouteWithChildren,
   MenRoute: MenRoute,
   ObjectsRoute: ObjectsRoute,
+  OwnerRegistryRoute: OwnerRegistryRoute,
+  PrivacyRoute: PrivacyRoute,
+  ShippingReturnsRoute: ShippingReturnsRoute,
+  TermsRoute: TermsRoute,
   TheHouseRoute: TheHouseRoute,
   WomenRoute: WomenRoute,
+  InvitationsStateRoute: InvitationsStateRoute,
   PiecesSlugRoute: PiecesSlugRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,5 +1,5 @@
 // Central navigation + placeholder-page registry for the design source.
-// Each slug renders through src/routes/$section.tsx until its own milestone builds it.
+// Every slug now has a dedicated route; SiteLink maps each one.
 export type SectionSlug =
   | "collections"
   | "men"
@@ -13,7 +13,9 @@ export type SectionSlug =
   | "contact"
   | "privacy"
   | "terms"
-  | "application-terms";
+  | "application-terms"
+  | "faq"
+  | "shipping-returns";
 
 export const sections: Record<SectionSlug, { title: string; note: string }> = {
   collections: { title: "Collections", note: "Collection studies and releases." },
@@ -38,6 +40,8 @@ export const sections: Record<SectionSlug, { title: string; note: string }> = {
   privacy: { title: "Privacy", note: "Policy in preparation." },
   terms: { title: "Terms of Use", note: "Policy in preparation." },
   "application-terms": { title: "Application Terms", note: "Draft only. Not a binding live term." },
+  faq: { title: "FAQ", note: "Confirmed answers only." },
+  "shipping-returns": { title: "Shipping & Returns", note: "Draft. Not effective." },
 };
 
 export const primaryNav: {

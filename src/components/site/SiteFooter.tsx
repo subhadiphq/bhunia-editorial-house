@@ -36,6 +36,8 @@ const columns: { heading: string; links: [SiteLinkSlug, string][] }[] = [
     links: [
       ["privacy", "Privacy"],
       ["terms", "Terms of Use"],
+      ["shipping-returns", "Shipping & Returns"],
+      ["faq", "FAQ"],
     ],
   },
 ];

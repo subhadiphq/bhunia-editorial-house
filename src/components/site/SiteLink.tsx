@@ -81,11 +81,21 @@ export function SiteLink({ slug, children, className, onClick }: SiteLinkProps) 
           {children}
         </Link>
       );
-    default:
-      return (
-        <Link to="/$section" params={{ section: slug }} {...props}>
-          {children}
-        </Link>
-      );
+    case "application-access":
+      return <Link to="/application-access" {...props}>{children}</Link>;
+    case "owner-registry":
+      return <Link to="/owner-registry" {...props}>{children}</Link>;
+    case "contact":
+      return <Link to="/contact" {...props}>{children}</Link>;
+    case "privacy":
+      return <Link to="/privacy" {...props}>{children}</Link>;
+    case "terms":
+      return <Link to="/terms" {...props}>{children}</Link>;
+    case "application-terms":
+      return <Link to="/application-terms" {...props}>{children}</Link>;
+    case "faq":
+      return <Link to="/faq" {...props}>{children}</Link>;
+    case "shipping-returns":
+      return <Link to="/shipping-returns" {...props}>{children}</Link>;
   }
 }

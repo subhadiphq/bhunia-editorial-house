@@ -184,7 +184,7 @@ function JournalArchive() {
         </ul>
         <div className="mt-6 flex flex-col">
           <Link to="/collections/archive" className="eyebrow link-quiet inline-flex min-h-11 items-center self-start">The archive</Link>
-          <Link to="/$section" params={{ section: "owner-registry" }} className="eyebrow link-quiet inline-flex min-h-11 items-center self-start">Owner Registry</Link>
+          <Link to="/owner-registry" className="eyebrow link-quiet inline-flex min-h-11 items-center self-start">Owner Registry</Link>
         </div>
       </aside>
     </section>
@@ -200,7 +200,7 @@ function Access() {
         <p className="caption mx-auto max-w-md text-muted-foreground">
           Applying does not guarantee selection. Full terms, including any application fee, are in preparation and not yet in effect.
         </p>
-        <Link to="/$section" params={{ section: "application-access" }} className="eyebrow mx-auto inline-flex min-h-12 items-center border border-foreground px-8 transition-colors hover:bg-foreground hover:text-background">
+        <Link to="/application-access" className="eyebrow mx-auto inline-flex min-h-12 items-center border border-foreground px-8 transition-colors hover:bg-foreground hover:text-background">
           How access works
         </Link>
       </div>
