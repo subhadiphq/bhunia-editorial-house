@@ -10,6 +10,15 @@ export const Route = createFileRoute("/collections/archive")({
     ),
   component: CollectionArchive,
 });
+const archiveEntryFields = [
+  "House Collection name",
+  "Presentation period",
+  "Departments included",
+  "Selected Pieces",
+  "Edition note",
+  "Related Journal stories",
+] as const;
+
 function CollectionArchive() {
   const archive = publishedCollections().filter((c) => c.status === "Archived");
   return (
@@ -48,6 +57,30 @@ function CollectionArchive() {
             </p>
           </EmptyState>
         )}
+        <section
+          aria-labelledby="entry-template"
+          className="mt-16 border border-dashed p-6 md:p-10"
+        >
+          <p className="eyebrow text-muted-foreground">Preview · Entry template · Not a record</p>
+          <h2 id="entry-template" className="mt-4 font-serif text-3xl md:text-4xl">
+            How an archive entry will read
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">
+            The layout a verified past House Collection would take. Every field stays empty until
+            the House approves real information.
+          </p>
+          <dl className="mt-8 divide-y border-y">
+            {archiveEntryFields.map((field) => (
+              <div
+                key={field}
+                className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6"
+              >
+                <dt className="min-w-0 text-sm">{field}</dt>
+                <dd className="caption text-muted-foreground">[ Awaiting verified record ]</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
         <Link
           to="/collections"
           className="eyebrow link-quiet mt-8 inline-flex min-h-12 items-center"

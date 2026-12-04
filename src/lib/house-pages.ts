@@ -104,12 +104,25 @@ export const policies: Record<PolicySlug, PolicyPage> = {
         body: [
           "No Piece is currently available and no shipping service operates. No delivery region, carrier or timeline is offered.",
         ],
-        undecided: ["Shipping regions", "Carriers", "Delivery timelines", "Shipping charges", "Duties and taxes"],
+        undecided: [
+          "Shipping regions",
+          "Carriers",
+          "Delivery timelines",
+          "Shipping charges",
+          "Duties and taxes",
+        ],
       },
       {
         heading: "Returns",
-        body: ["A returns policy will be defined, with counsel, before any acquisition is possible."],
-        undecided: ["Return eligibility", "Return window", "Condition requirements", "Refund method and timing"],
+        body: [
+          "A returns policy will be defined, with counsel, before any acquisition is possible.",
+        ],
+        undecided: [
+          "Return eligibility",
+          "Return window",
+          "Condition requirements",
+          "Refund method and timing",
+        ],
       },
     ],
   },
@@ -155,7 +168,10 @@ export const policies: Record<PolicySlug, PolicyPage> = {
 
 export type InvitationState = "invited" | "pending" | "not-selected" | "closed";
 
-export const invitationStates: Record<InvitationState, { label: string; heading: string; body: string }> = {
+export const invitationStates: Record<
+  InvitationState,
+  { label: string; heading: string; body: string }
+> = {
   invited: {
     label: "Invited",
     heading: "An invitation has been extended.",

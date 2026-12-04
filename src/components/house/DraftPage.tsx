@@ -14,7 +14,10 @@ export function Undecided({ items }: { items: string[] }) {
   return (
     <dl className="mt-6 divide-y border-y">
       {items.map((item) => (
-        <div key={item} className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
+        <div
+          key={item}
+          className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6"
+        >
           <dt className="min-w-0 text-sm">{item}</dt>
           <dd className="caption text-muted-foreground">[ To be confirmed ]</dd>
         </div>
@@ -23,12 +26,22 @@ export function Undecided({ items }: { items: string[] }) {
   );
 }
 
-export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
+export function PageIntro({
+  eyebrow,
+  title,
+  children,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  children?: ReactNode;
+}) {
   return (
     <header className="shell pb-14 pt-16 md:pb-20 md:pt-24">
       <p className="eyebrow text-muted-foreground">{eyebrow}</p>
       <h1 className="display-lg mt-6 max-w-4xl">{title}</h1>
-      {children ? <div className="lede mt-8 max-w-2xl text-muted-foreground">{children}</div> : null}
+      {children ? (
+        <div className="lede mt-8 max-w-2xl text-muted-foreground">{children}</div>
+      ) : null}
     </header>
   );
 }
@@ -77,11 +90,21 @@ export function PolicyLinks() {
   const cls = "link-quiet inline-flex min-h-11 items-center";
   return (
     <nav aria-label="Related policies" className="eyebrow flex flex-wrap gap-x-8 border-t pt-6">
-      <Link to="/privacy" className={cls}>Privacy</Link>
-      <Link to="/terms" className={cls}>Terms of Use</Link>
-      <Link to="/shipping-returns" className={cls}>Shipping & Returns</Link>
-      <Link to="/application-terms" className={cls}>Application Terms</Link>
-      <Link to="/faq" className={cls}>FAQ</Link>
+      <Link to="/privacy" className={cls}>
+        Privacy
+      </Link>
+      <Link to="/terms" className={cls}>
+        Terms of Use
+      </Link>
+      <Link to="/shipping-returns" className={cls}>
+        Shipping & Returns
+      </Link>
+      <Link to="/application-terms" className={cls}>
+        Application Terms
+      </Link>
+      <Link to="/faq" className={cls}>
+        FAQ
+      </Link>
     </nav>
   );
 }
